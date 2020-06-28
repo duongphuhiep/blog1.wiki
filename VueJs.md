@@ -9,3 +9,6 @@ https://overvue.dev/vuejs-vuex.html
 
 https://www.vuemastery.com/courses/vue3-deep-dive-with-evan-you/the-composition-api
 
+
+To checkout in the next project [Tailwind CSS](https://tailwindcss.com/)
+
