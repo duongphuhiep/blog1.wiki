@@ -1,8 +1,11 @@
 # What is service locator - the anti-pattern?
 
+```
 class Toto {
   ctor(IServiceProvider s)
 }
+```
+
 => depend directly on the ServiceProvider and use it to resolve the required Dependency
 
 Source: https://medium.com/volosoft/asp-net-core-dependency-injection-best-practices-tips-tricks-c6e9c67f9d96
