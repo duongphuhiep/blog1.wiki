@@ -34,6 +34,7 @@ Choice 2) the input is a immutable BUT Mockable
 class ICard 
 {
 	public int Id {get;}
+	public string CardType {get;}
 	..
 }
 
