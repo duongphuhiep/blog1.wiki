@@ -1,1 +1,1 @@
-this is a draft for new articles
+this is idea or a draft for new articles
