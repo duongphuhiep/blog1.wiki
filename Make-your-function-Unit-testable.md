@@ -42,6 +42,7 @@ RefundOutput RefundOnCard(ICard card)
 This way, you can make sure that your object card is not changed after calling `RefundOnCard` and we can still mock the ICard in the test context.
 
 # Method with Non-Mockable inputs is not unit-testable
+(Example of a BAD codes)
 
 ```
 class Card 
