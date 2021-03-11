@@ -29,7 +29,7 @@ class Card
 }
 ```
 
-Choice 2) the input is a unmuttable BUT Mockable
+Choice 2) the input is a immutable BUT Mockable
 ```
 class ICard 
 {
