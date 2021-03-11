@@ -1,9 +1,8 @@
-
-
 ```
-MethodA(ObjectMockable input)		=> GOOD, this method is unit-testable
-MethodB(ObjectNonMockable input)	=> BAD this method is not unit-testable
+case 1) MethodA(ObjectMockable input)		=> GOOD, this method is unit-testable
+case 2) MethodB(ObjectNonMockable input)	=> BAD this method is not unit-testable
 ```
+If you find the case (2) in your application, it is better to refactor it as following.
 
 # Method with Mockable inputs is unit-testable
 
