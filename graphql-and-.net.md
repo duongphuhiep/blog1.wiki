@@ -11,3 +11,7 @@ Which one to use first?
 - graphql-dotnet is 3 years older, hotchocolate is very active in term of commits.
 
 hotchocolate documentation is better => try this one first
+
+Follow and replicate this workshop
+
+https://github.com/ChilliCream/graphql-workshop
