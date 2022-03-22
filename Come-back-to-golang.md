@@ -1,9 +1,9 @@
 
-In 2018, I tried Golang - the rising star, there are many things I love about this language but in the end, I did not go all out. Here are some dissatisfaction which prevented me to promote Go as my first class programming language (in 2018)
+In 2018, I tried Golang - the rising star, there are many things I love about this language but in the end, I did not go all out. Here are some dissatisfaction which prevented me to promote Go as my first choice programming language (in 2018)
 
 ## 1) Ugly codes: too verbose
 
-You often have to type codes than other languages to do the same thing. The main reasons are
+You often have to type more codes than other languages to do the same thing. The main reasons are
   * The language is minimalist, no sugar syntax
   * Missing generics Support
   * Error Handling: error as a value so codes are usually bloat with `if err != nil {..}`
@@ -15,9 +15,9 @@ Ironically all of these things are what Go developers are proud about..
 
 ## 2) GOPATH and GOROOT and dependencies management
 
-Go was really bad at this. Before "go mod", .
+Go was really bad at this. Before the arrival of "go mod".
 
-## 3) Scare driver support
+## 3) Scare drivers / library support
 
 Prior 2018, you won't have the driver of mongodb for Go. Not only mongodb. 
 Most things I needed did not support Go: ORM, database scaffolding tools, swagger, structured logging with seq, prometheus... 
