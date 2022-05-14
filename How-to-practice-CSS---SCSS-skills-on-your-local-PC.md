@@ -1,3 +1,4 @@
+*** obsolete, use vite instead ***
 
 Use the [vue instant prototype](https://cli.vuejs.org/guide/prototyping.html)
 
