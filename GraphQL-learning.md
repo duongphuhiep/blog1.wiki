@@ -1,4 +1,4 @@
-# Product, User, Review
+# Sample: Product, User, Review
 
 ```graphql
 type Product  {
@@ -18,5 +18,37 @@ type Review  {
 	by: Customer! 
 	comment: String @search(by:[fulltext]) 
 	rating: Int @search 
+}
+```
+
+# Sample: Person, Post, Comment
+
+```graphql
+type Person {
+  username: String!
+  likedPost: [Post]
+  likesComments: [Comment]
+  authoredPosts: [Post]
+  authoredComments: [Comment]
+}
+
+type Post {
+  id: ID
+  title: String!
+  date: DateTime!
+  author: Person!
+  comments: [Comment]
+  likedBy: [Person]
+}
+
+type Comment {
+  id: ID
+  text: String!
+  datetime: DateTime!
+  author: Person!
+  onPost: Post
+  replyTo: Comment
+  hasReplies: [Comment]
+  likedBy: [Person]
 }
 ```
