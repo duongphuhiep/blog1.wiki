@@ -9,6 +9,15 @@ B. To drop all data only (keep schema):
 ```
 $ curl -X POST localhost:8080/alter -d '{"drop_op": "DATA"}'
 ```
+# Import data
+
+```
+$ dgraph live -f 1million.rdf.gz --alpha localhost:9080 --zero localhost:5080 -c 1
+```
+or
+```
+$ docker exec -it dgraph dgraph live -f 1million.rdf.gz --alpha localhost:9080 --zero localhost:5080 -c 1
+```
 
 # Sample DQL
 ```
