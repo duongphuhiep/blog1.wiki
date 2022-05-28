@@ -1,3 +1,16 @@
+# Drop all
+
+A. To drop all data and schema:
+```
+$ curl -X POST localhost:8080/alter -d '{"drop_all": true}'
+```
+
+B. To drop all data only (keep schema):
+```
+$ curl -X POST localhost:8080/alter -d '{"drop_op": "DATA"}'
+```
+
+# Sample DQL
 ```
 {
   q(func: allofterms(name@., "Michael")) {
@@ -19,5 +32,49 @@
       name@.
     }
   }
+}
+```
+
+# The @normalize directive
+* returns only edges listed with an alias, and
+* flattens the result to remove nesting
+```
+{
+  michael_and_pet_name(func: allofterms(name@., "Michael")) @normalize {
+    name: name
+    age   # this wont come out because there is no alias
+    friend {
+      friend_name: name
+    }
+  }
+}
+```
+
+# Facets
+
+```
+$ curl -sH "Content-Type: application/rdf" "localhost:8080/mutate?commitNow=true" -XPOST -d $'
+{
+  set {
+    # -- Facets on scalar predicates
+    _:alice <name> "Alice" .
+    _:alice <mobile> "040123456" (since=2006-01-02T15:04:05) .
+    _:alice <car> "MA0123" (since=2006-02-02T13:01:09, first=true) .
+  }
+} | python -m json.tool
+```
+
+# Set data with json
+
+```
+{
+    "set": [
+        {
+            "uid": "_:company1",
+            "industry": "Machinery",
+            "dgraph.type": "Company",
+            "name": "CompanyABC"
+        }
+    ]
 }
 ```
