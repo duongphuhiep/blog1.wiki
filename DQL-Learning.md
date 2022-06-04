@@ -43,6 +43,12 @@ B. To drop all data only (keep schema):
 ```
 $ curl -X POST localhost:8080/alter -d '{"drop_op": "DATA"}'
 ```
+
+# Import schema
+```
+curl -X POST localhost:8080/admin/schema --data @schema.graphql
+```
+
 # Import data
 
 ```
