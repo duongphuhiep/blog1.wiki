@@ -26,6 +26,11 @@ docker run -it -p 5080:5080 -p 6080:6080 -p 8080:8080 \
 
 ![image](https://user-images.githubusercontent.com/1638594/171994324-1ea05ac1-e864-41d5-82d5-849939ee1bd5.png)
 
+# Shutdown alpha gracefully
+
+```
+GET http://localhost:8080/admin/shutdown
+```
 
 # Drop all
 
