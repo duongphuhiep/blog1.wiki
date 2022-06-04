@@ -1,3 +1,29 @@
+# Run dgraph
+
+* [Dgraph Zero](https://dgraph.io/docs/deploy/dgraph-zero/) controls the Dgraph cluster, and stores information about it. It automatically moves data between different Dgraph Alpha instances based on the size of the data served by each Alpha instance. Before you can run dgraph alpha, you must run at least one dgraph zero node
+* [Dgraph Alpha](https://dgraph.io/docs/deploy/dgraph-alpha/) provides several HTTP endpoints for administrators, as follows: 
+  * `/health?all`
+  * `/admin/shutdown` initiates a proper [shutdown](https://dgraph.io/docs/deploy/dgraph-administration/#shutting-down-database) of the Alpha.
+
+Run dgraph zero and alpha separately
+```
+# Run Dgraph zero
+docker run -it -p 5080:5080 -p 6080:6080 -p 8080:8080 \
+  -p 9080:9080 -p 8000:8000 -v ~/dgraph:/dgraph --name dgraph \
+  dgraph/dgraph:v21.03.0 dgraph zero
+
+# In another terminal, now run Dgraph alpha
+docker exec -it dgraph dgraph alpha --cache size-mb=2048 --zero localhost:5080 --security whitelist=0.0.0.0/0
+```
+
+or Standalone
+```
+docker run -it -p 5080:5080 -p 6080:6080 -p 8080:8080 \
+  -p 9080:9080 -p 8000:8000 -v ~/dgraph:/dgraph --name dgraph \
+  dgraph/standalone:v21.03.0
+```
+
+
 # Drop all
 
 A. To drop all data and schema:
