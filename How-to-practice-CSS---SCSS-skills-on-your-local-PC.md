@@ -4,8 +4,13 @@
 * Use the [responsively.app](https://responsively.app/) for preview
 
 
-# must absolutely practice
+## must absolutely practice
 * flex / grid
+
+# Want more free icon for your Webapp?
+* Fontawesome free icons is not enough?
+* Look at https://icon-sets.iconify.design/
+* just find the SVG version of the icon you want and copy paste it directly to your HTML https://www.svgviewer.dev/
 
 
 -------
