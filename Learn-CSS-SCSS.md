@@ -1,3 +1,6 @@
+
+https://cssbattle.dev/
+
 # Tailwind CSS
 
 * You can practice on [my Svelte project template](https://github.com/duongphuhiep/Svelte-Typescript-TailwindCss-Vite-template)
@@ -5,7 +8,7 @@
 
 
 ## must absolutely practice
-* flex / grid
+* flex / grid (done)
 
 # Want more free icon for your Webapp?
 * Fontawesome free icons is not enough?
