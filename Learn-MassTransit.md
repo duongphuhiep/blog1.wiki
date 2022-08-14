@@ -4,7 +4,8 @@ in this example
 * if we request `Input1` to the mediator then both the `Consumer12` and `Consumer13` will be called, and we take the first response coming out of these two.
 * `Consumer21` required a `IRequestClient<Input1>` so `cfg.AddRequestClient<Input1>()` will make it available in the DI Container.
 
-```
+```C#
+//we want to validate the DI graph on startup
 builder.Host.UseDefaultServiceProvider(o =>
 {
     o.ValidateOnBuild = true;
@@ -12,10 +13,12 @@ builder.Host.UseDefaultServiceProvider(o =>
 });
 builder.Services.AddMediator(cfg =>
 {
-    cfg.AddConsumers(typeof(Consumer12).Assembly);
-    cfg.AddRequestClient<Input1>();
-    cfg.AddRequestClient<Input2>();
+    cfg.AddConsumers(typeof(Consumer12).Assembly); //add all the consumers in the assembly to the DI graph
+    cfg.AddRequestClient<Input1>(); //add `IRequestClient<Input1>` to the DI graph
+    cfg.AddRequestClient<Input2>(); //add `IRequestClient<Input2>` to the DI graph
 });
+
+
 public class Consumer13 : IConsumer<Input1>
 {
     public async Task Consume(ConsumeContext<Input1> context){...}
