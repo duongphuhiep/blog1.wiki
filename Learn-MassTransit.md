@@ -1,6 +1,8 @@
 # Mediator Pattern
 
-in this example if we request `Input1` to the mediator then both the `Consumer12` and `Consumer13` will be called, and we take the first response come out.
+in this example 
+* if we request `Input1` to the mediator then both the `Consumer12` and `Consumer13` will be called, and we take the first response coming out of these two.
+* `Consumer21` required a `IRequestClient<Input1>` so `cfg.AddRequestClient<Input1>()` will make it available in the DI Container.
 
 ```
 builder.Host.UseDefaultServiceProvider(o =>
