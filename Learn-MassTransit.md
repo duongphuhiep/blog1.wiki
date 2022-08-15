@@ -4,9 +4,9 @@
 
 In this example:
 
-* the `Consumer2` send the Input1 request, both the `Consumer12` and `Consumer13` will be triggered, the first response comming out will be returned to the `Consumer2`
+* the `Consumer2` sends the Input1 request, both the `Consumer12` and `Consumer13` will be triggered, the first response comming out will be returned to the `Consumer2`
 
-* The `Consumer2` can depends on the `IMediator` interface to make the request => but it is better to make `Consumer2` depend on the more specific `IRequestClient<Input1>` instead, so that it won't be able to use the `IMediator` to triggered on itself (recursively). In order to make the type `IRequestClient<Input1>` available to the DI Container, then you will have to register it with `cfg.AddRequestClient<Input1>()`
+* The `Consumer2` can depend on the `IMediator` interface to make the request => but it is better to make `Consumer2` depend on the more specific `IRequestClient<Input1>` instead, so that it won't be able to use the `IMediator` to triggered itself (recursively). In order to make the type `IRequestClient<Input1>` available to the DI Container, then you will have to register it with `cfg.AddRequestClient<Input1>()`
 
 ```C#
 //we want to validate the DI graph on startup
