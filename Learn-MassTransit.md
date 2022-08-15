@@ -81,9 +81,9 @@ If you think that in the same HttpRequest you got the same instance of `Foo` the
 * When the `FooController` requests `Consumer2` then the `Consumer2` got other instance of `Foo` scoped to this MassTransit request (request with `Input2` as payload)
 * When the `Consumer2` requests `Consumer1` then the `Consumer1` got other instance of `Foo` scoped to this MassTransit request (request with `Input1` as payload)
 
-In this example, for each Http request, you will got 3 differents instances of `Foo`. Each instance have a differents scopes
+In this example, for each Http request, you will got 3 differents instances of `Foo`. Each instance have a different scope
 
-Now, what if you want to share a common `Foo` instance between `FooController`, `Consumer1` and `Consumer2`? 
+Now, what if **you want to share a common `Foo` instance** between `FooController`, `Consumer1` and `Consumer2`? 
 
 => You can register the Foo instance to the HttpContext
 
