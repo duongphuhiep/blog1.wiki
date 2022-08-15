@@ -71,7 +71,7 @@ public class FooController : ControllerBase {
 public class Consumer1 : IConsumer<Input1> {
     public Consumer1(IFoo foo) {...}
 }
-public class Consumer2 : IConsumer<Input1> {
+public class Consumer2 : IConsumer<Input2> {
     public Consumer2(IFoo foo) {...}
     requestClient.GetReponse(new Input1) //call the consumer 1
 }
@@ -83,6 +83,39 @@ If you think that in the same HttpRequest you got the same instance of `Foo` the
 
 In this example, for each Http request, you will got 3 differents instances of `Foo`. Each instance have a differents scopes
 
+Now, what if you want to share a common `Foo` instance between `FooController`, `Consumer1` and `Consumer2`? 
+
+=> You can register the Foo instance to the HttpContext
+
+```C#
+Program.cs
+
+builder.Services.AddHttpContextAccessor();
+
+----
+
+public class FooController : ControllerBase 
+{
+    public FooController(IFoo foo) {...}
+    [HttpGet]
+    public void Get() 
+    {
+        HttpContext.Items["Foo"] = _foo; //register the instance of Foo which is scoped to the Http request to the HttpContext
+    }
+}
+
+public class Consumer1 : IConsumer<Input1> {
+    public Consumer1(IHttpContextAccessor httpContextAccessor) {...}
+    ...
+    IFoo? foo = _httpContextAccessor.HttpContext?.Items["Foo"] as IFoo; //get the foo instance from the HttpContext
+}
+public class Consumer2 : IConsumer<Input2> {
+    public Consumer2(IHttpContextAccessor httpContextAccessor) {...}
+    ...
+    IFoo? foo = _httpContextAccessor.HttpContext?.Items["Foo"] as IFoo; //get the foo instance from the HttpContext
+}
+
+```
 
 # What outbox solves?
 
