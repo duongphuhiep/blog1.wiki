@@ -111,8 +111,8 @@ public class FooMiddleware<TRequest, TResponse> : IPipelineBehavior<TRequest, TR
     public async Task<TResponse> Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate<TResponse> next)
     {
         Console.WriteLine($"Before calling request {typeof(TRequest).Name}");
-        var response = await next();
-        Console.WriteLine($"After getting response  {typeof(TResponse).Name}");
+        var response = await next(); //we can capture exceptions on Consumer here
+        Console.WriteLine($"After getting response  {typeof(TResponse).Name}"); //we can manipulate the response computed by the Consumer
         return response;
     }
 }
@@ -126,8 +126,8 @@ public class FooMiddleware<T> : IFilter<ConsumeContext<T>> where T : class
     public async Task Send(ConsumeContext<T> context, IPipe<ConsumeContext<T>> next)
     {
         Console.WriteLine($"Before calling request");
-        await next.Send(context);
-        Console.WriteLine($"After calling request");
+        await next.Send(context); //we can capture exceptions on Consumer here
+        Console.WriteLine($"After calling request"); //no idea if the consumer will response something
     }
 
     public void Probe(ProbeContext context) { }
@@ -135,7 +135,7 @@ public class FooMiddleware<T> : IFilter<ConsumeContext<T>> where T : class
 
 ```
 
-Unlike MediatR, we don't have access to the "response" in the middleware codes (who knows if the consumers will give 1 response, 2 responses or no response). The "Consumer Context middlewares" are able to
+Unlike MediatR, we don't have access to the "response" in the middleware codes (who knows if the consumers will give 1 response, 2 responses or no response). We don't evens know the type of the response because the consumer might `context.Response(Anything)`. So the "Consumer Context middlewares" could only
 * Hook the start and the end of the Consumer codes
 * Catching exception in the Consumer codes
 
