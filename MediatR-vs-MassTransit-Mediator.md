@@ -13,10 +13,10 @@ public class MyCommand : IRequest<MyResponse> {..}
 class Consumer: IRequestHandler<MyCommand, MyResponse> 
 {
     public async Task<MyResponse> Handle(MyCommand input, CancellationToken cancellationToken) 
-	{
-		MyResponse output = ...;
-		return output;
-	}
+    {
+        MyResponse output = ...;
+        return output;
+    }
 }
 ```
 
@@ -28,9 +28,9 @@ public class MyNotif : INotification {..}
 class Consumer: INotificationHandler<MyNotif>
 {
     public async Task Handle(MyNotif input, CancellationToken cancellationToken) 
-	{
-		return new MyResponse();
-	}
+    {
+        return new MyResponse();
+    }
 }
 ```
 
@@ -57,7 +57,7 @@ class MyCommandConsumer: IConsumer<MyCommand>
     {
         MyCommand input = context.Message;
         context.Response(new MyResponse()); 
-		context.Response(new MyError());
+        context.Response(new MyError());
     }
 }
 ```
