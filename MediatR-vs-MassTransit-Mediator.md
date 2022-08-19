@@ -138,11 +138,11 @@ public class FooConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
 
 ```
 
-Unlike MediatR, we don't have access to the "response" in the middleware codes (who know if the consumer will give 1 response, 2 response or no response). The "Consumer Context middleware" is able to
+Unlike MediatR, we don't have access to the "response" in the middleware codes (who knows if the consumer will give 1 response, 2 responses or no response). The "Consumer Context middlewares" are able to
 * Hook the start and the end of the Consumer codes
 * Catching exception in the Consumer codes
 
-In order to capture the "response" we will have to rely on the "Send Context middleware". But this middleware capture both request and response all the message "incoming and ongoing" the mediators. So if you want to log the "requests" and "response" then you will combine these 2 level of middlewares like this 👯 (the `conversationId` help you to match the response to the request)
+In order to capture the "response" we will have to rely on the "Send Context middlewares". But these middlewares capture both requests and responses (all the messages "incoming and ongoing" the mediator). So if you want to log the "requests" and "responses" then you will have to combine these 2 levels of middlewares like this 👯 (the `conversationId` help you to match multiple responses to request)
 
 ```C#
 public class LogTryCatchConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
