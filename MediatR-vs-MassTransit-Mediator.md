@@ -90,21 +90,21 @@ mediator.Send(new MyCommand()); //crash if the command is not consume by any con
 # Diffrences
 
 * In case request/reply communication 
-  * MediatR: you sent 1 `TRequest` and get back only 1 "TResponse"
-  * MassTransit: you sent 1 `TRequest` and get back multiple "TResponse1", "TResponse2".. 
+  * MediatR: you sent 1 `TRequest` and get back only 1 `TResponse`
+  * MassTransit: you sent 1 `TRequest` and get back multiple `TResponse1`, `TResponse2`.. 
   * MediatR: if the request is consume by any consumer then the sender-side will surely got a response
-  * MassTransit: the request might be consume but the consumer "forget" to publish the response so the sender-side will get a TimeOut.
-  * If there is multiple Consumer1, Consumer2
+  * MassTransit: the request might be consume but the consumer "forget" to publish the response so the sender-side will get a `TimeOut`.
+  * If there is multiple `Consumer1`, `Consumer2`
     * MediatR: the DI framework choose 1 Consumer to be executed.
     * MassTransit: All the Consumer are executed the first response coming out is taken.
 
-* In case Message broadcast to multiple Consumer1, Consumer2
+* In case Message broadcast to multiple `Consumer1`, `Consumer2`
   * MediatR: if one of the Consumer crash then the sender side crash
-  * MassTransit: just broadcast MyCommand, and don't care if some Consumers crashed.
+  * MassTransit: just broadcast `MyCommand`, and don't care if some Consumers crashed.
 
 # Personal impression
 
-* MassTransit mediator: flexible, but more complex
+* MassTransit mediator: flexible, but more complexe
 * MediatR: small + simple
 
 
