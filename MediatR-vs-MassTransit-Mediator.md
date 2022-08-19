@@ -27,10 +27,7 @@ public class MyNotif : INotification {..}
 
 class Consumer: INotificationHandler<MyNotif>
 {
-    public async Task Handle(MyNotif input, CancellationToken cancellationToken) 
-    {
-        return new MyResponse();
-    }
+    public async Task Handle(MyNotif input, CancellationToken cancellationToken) {...}
 }
 ```
 
