@@ -1,3 +1,9 @@
+# Why mediator?
+
+Separate the Presentation layer and the Application Business Logic. So you actually put your Business Logic codes to a "Application", 
+not to a "Web Application" or a "RabbitMQ" or a "Azure Service Bus" application..
+
+
 
 In this article I will use the following terms:
 * The "sender-side" is where we send the request and try to get back the response.
