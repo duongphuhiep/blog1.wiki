@@ -120,8 +120,8 @@ public class FooMiddleware<TRequest, TResponse> : IPipelineBehavior<TRequest, TR
 
 # Middleware MassTransit Mediator
 
-```
-public class FooConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
+```C#
+public class FooMiddleware<T> : IFilter<ConsumeContext<T>> where T : class
 {
     public async Task Send(ConsumeContext<T> context, IPipe<ConsumeContext<T>> next)
     {
