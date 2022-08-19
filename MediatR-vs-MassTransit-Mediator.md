@@ -89,6 +89,8 @@ mediator.Send(new MyCommand()); //crash if the command is not consume by any con
 
 # Diffrences
 
+* MediatR: the input payload must to implement `IRequest` or `INotification` empty interface.
+* MassTransit: the input payload is normal POCO class.
 * In case request/reply communication 
   * MediatR: you sent 1 `TRequest` and get back only 1 `TResponse`
   * MassTransit: you sent 1 `TRequest` and get back multiple `TResponse1`, `TResponse2`.. 
