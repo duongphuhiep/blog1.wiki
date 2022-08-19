@@ -93,9 +93,9 @@ mediator.Send(new MyCommand()); //crash if the command is not consume by any con
   * MassTransit: you sent 1 `TRequest` and get back multiple `TResponse1`, `TResponse2`.. 
   * MediatR: if the request is consumed by any consumer (the consumer codes is executed) then the sender-side will surely got a response
   * MassTransit: the request might be consumed (the consumer codes is executed) but the consumer "forget" to publish the response so the sender-side will get a `TimeOut`.
-  * If there is multiple `Consumer1`, `Consumer2`
+  * If there are multiple `Consumer1`, `Consumer2`
     * MediatR: the DI framework choose 1 Consumer to be executed.
-    * MassTransit: All the Consumer are executed the first response coming out is taken.
+    * MassTransit: All the Consumers are executed the first response coming out is taken.
 
 * In case Message broadcast to multiple `Consumer1`, `Consumer2`
   * MediatR: if one of the Consumer crash then the sender side crash
@@ -135,11 +135,11 @@ public class FooConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
 
 ```
 
-Unlike MediatR, we don't have access to the "response" in the middleware codes (who knows if the consumer will give 1 response, 2 responses or no response). The "Consumer Context middlewares" are able to
+Unlike MediatR, we don't have access to the "response" in the middleware codes (who knows if the consumers will give 1 response, 2 responses or no response). The "Consumer Context middlewares" are able to
 * Hook the start and the end of the Consumer codes
 * Catching exception in the Consumer codes
 
-In order to capture the "response" we will have to rely on the "Send Context middlewares". But these middlewares capture both requests and responses (all the messages "incoming and ongoing" the mediator). So if you want to log the "requests" and "responses" then you will have to combine these 2 levels of middlewares like this 👯 (the `conversationId` help you to match multiple responses to request)
+In order to capture the "response" we will have to rely on the "Send Context middlewares". But these middlewares are invoked for both requests and responses (all the messages "incoming or ongoing" the mediator). So if you want to log the "requests" and "responses" then you will have to combine these 2 levels of middlewares like this 👯 (the `conversationId` help you to match multiple responses to request)
 
 ```C#
 public class LogTryCatchConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
@@ -165,7 +165,7 @@ public class LogResponseSendFilter<T> : IFilter<SendContext<T>> where T : class
 {
     public Task Send(SendContext<T> context, IPipe<SendContext<T>> next)
     {
-        if (context.DestinationAddress?.LocalPath == "/response")
+        if (context.DestinationAddress?.LocalPath == "/response") //here we filter (out-going) response message, and ignore incoming message
         {
             _logger.LogInformation("RESPONSE {Message} {ConversationId}", context.Message, context.ConversationId);
         }
