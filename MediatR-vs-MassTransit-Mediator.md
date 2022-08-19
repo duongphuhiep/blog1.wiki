@@ -48,7 +48,7 @@ There is no different between "Request/Reply" and "Message broadcast":
 ```C#
 public class MyCommand {..}
 
-class MyCommandConsumer: IConsumer<MyCommand> 
+class Consumer: IConsumer<MyCommand> 
 {
     public async Task Consume(Context context) 
     {
