@@ -104,9 +104,80 @@ mediator.Send(new MyCommand()); //crash if the command is not consume by any con
   * MediatR: if one of the Consumer crash then the sender side crash
   * MassTransit: just broadcast `MyCommand`, and don't care if some Consumers crashed.
 
-# Personal impression
+# Middleware MediatR
 
-* MassTransit mediator: flexible, but more complexe
-* MediatR: small + simple
+Straight-forward..
+
+```C#
+public class FooMiddleware<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+{
+    public async Task<TResponse> Handle(TRequest request, CancellationToken cancellationToken, RequestHandlerDelegate<TResponse> next)
+    {
+        Console.WriteLine($"Before calling request {typeof(TRequest).Name}");
+        var response = await next();
+        Console.WriteLine($"After getting response  {typeof(TResponse).Name}");
+        return response;
+    }
+}
+```
+
+# Middleware MassTransit Mediator
+
+```
+public class FooConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
+{
+    public async Task Send(ConsumeContext<T> context, IPipe<ConsumeContext<T>> next)
+    {
+        Console.WriteLine($"Before calling request");
+        await next.Send(context);
+        Console.WriteLine($"After calling request");
+    }
+
+    public void Probe(ProbeContext context) { }
+}
+
+```
+
+Unlike MediatR, we don't have access to the "response" in the middleware codes (who know if the consumer will give 1 response, 2 response or no response). The "Consumer Context middleware" is able to
+* Hook the start and the end of the Consumer codes
+* Catching exception in the Consumer codes
+
+In order to capture the "response" we will have to rely on the "Send Context middleware". But this middleware capture both request and response all the message "incoming and ongoing" the mediators. So if you want to log the "requests" and "response" then you will combine these 2 level of middlewares like this 👯 (the `conversationId` help you to match the response to the request)
+
+```C#
+public class LogTryCatchConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
+{
+    public async Task Send(ConsumeContext<T> context, IPipe<ConsumeContext<T>> next)
+    {
+        _logger.LogInformation("REQUEST {Message} {ConversationId}", context.Message, context.ConversationId);
+        try
+        {
+            await next.Send(context);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Consumer crashed {Message} {ConversationId}", context.Message, context.ConversationId);
+            throw;
+        }
+    }
+
+    public void Probe(ProbeContext context) { }
+}
+
+public class LogResponseSendFilter<T> : IFilter<SendContext<T>> where T : class
+{
+    public Task Send(SendContext<T> context, IPipe<SendContext<T>> next)
+    {
+        if (context.DestinationAddress?.LocalPath == "/response")
+        {
+            _logger.LogInformation("RESPONSE {Message} {ConversationId}", context.Message, context.ConversationId);
+        }
+
+        return next.Send(context);
+    }
+
+    public void Probe(ProbeContext context) { }
+}
+```
 
 
