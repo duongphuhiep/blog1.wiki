@@ -177,4 +177,15 @@ public class LogResponseSendFilter<T> : IFilter<SendContext<T>> where T : class
 }
 ```
 
+# A little benchmark
+
+In case the Consumer do nothing, a MediatR request/reply is around 50 micro-second faster!
+
+![image](https://user-images.githubusercontent.com/1638594/185703139-17af1ba4-964e-4158-94d3-411f7fd1212d.png)
+
+So if the Consumer actually do something then the 50 micro-second faster becomes irrelevant
+
+![image](https://user-images.githubusercontent.com/1638594/185706764-df324710-2ec9-4ac7-a957-cbd482c9158d.png)
+
+
 
