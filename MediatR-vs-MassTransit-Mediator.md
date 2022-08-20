@@ -11,8 +11,8 @@ not to a "Web Application" or a "RabbitMQ" or a "Azure Service Bus" application.
 
 In this article I will use the following terms:
 
-* The "sender-side" is where we send the request and try to get back the response. Typicaly in the ASP web application sender are the Controller.
-* The "consumer-side" is where the request received and handled (or consumed) then return (a) response(s).
+* The "sender-side" is where we send the request and try to get back the response. Typicaly in the ASP web application sender are the Controllers.
+* The "consumer-side" is where the requests are received and handled (or consumed) then return (a) response(s).
 
 # MediatR basic usages
 
