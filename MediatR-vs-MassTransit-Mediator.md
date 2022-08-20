@@ -209,7 +209,7 @@ await Consumer.Consume(callContext);
 //Assert multiple responses
 callContext.Received(1).RespondAsync(Arg.Any<MyResponse>());
 ```
-
+In order to make test "easier" you could wrap your head around the MassTransit "test harness". Basicly, this tool help you to monitor / assert everything coming in and out the MassTransit mediator.. You can evens monitor if a Consumer send (broadcast) requests to others Consumers in your test.
 
 # A little benchmark
 
@@ -228,3 +228,4 @@ It is obvious that MassTransit is more advance and more complicated than MediatR
 * Outbox 
 
 
+//TODO add external reference link => at the moment readers can Google things themself
