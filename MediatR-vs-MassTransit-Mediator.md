@@ -6,8 +6,8 @@ not to a "Web Application" or a "RabbitMQ" or a "Azure Service Bus" application.
 
 
 In this article I will use the following terms:
-* The "sender-side" is where we send the request and try to get back the response.
-* The "consumer-side" is where the request received and handled (or consumed) then the response is computed.
+* The "sender-side" is where we send the request and try to get back the response. Typicaly in the ASP web application sender are the Controller.
+* The "consumer-side" is where the request received and handled (or consumed) then return (a) response(s).
 
 # MediatR basic usages
 
@@ -95,13 +95,14 @@ mediator.Send(new MyCommand()); //crash if the command is not consume by any con
 * MediatR: the input payload must to implement `IRequest` or `INotification` empty interface.
 * MassTransit: the input payload is normal POCO class.
 * In case request/reply communication 
-  * MediatR: you sent 1 `TRequest` and get back only 1 `TResponse`
-  * MassTransit: you sent 1 `TRequest` and get back multiple `TResponse1`, `TResponse2`.. 
-  * MediatR: if the request is consumed by any consumer (the consumer codes is executed) then the sender-side will surely got a response
-  * MassTransit: the request might be consumed (the consumer codes is executed) but the consumer "forget" to publish the response so the sender-side will get a `TimeOut`.
-  * If there are multiple `Consumer1`, `Consumer2`
+  * The sender-side crash if the consumer crash.
+  * MediatR: you sent 1 `TRequest` and get back only 1 `TResponse`, a request type is force attached to a response type. It means that if the request is consumed (the consumer codes is executed) then the sender-side will surely got a response in the declaration type.
+  * MassTransit: you sent 1 `TRequest` and get back multiple `TResponse1`, `TResponse2`.. the consumer can respond anything.. It means that if the request is consumed (the consumer codes is executed) then 
+    * the consumer might "forget" to publish the response => the sender-side will get a `TimeOut` after 30s of waiting
+    * the consumer might publish a `TReponse3` while the sender is waiting for `TResponse1` or `TResponse2` => the sender-side will get a `TimeOut` after 30s of waiting
+  * In case there are multiple `Consumer1`, `Consumer2` to handle a Request
     * MediatR: the DI framework choose 1 Consumer to be executed.
-    * MassTransit: All the Consumers are executed the first response coming out is taken.
+    * MassTransit: All the Consumers are executed, the Sender takes the first response coming out.
 
 * In case Message broadcast to multiple `Consumer1`, `Consumer2`
   * MediatR: if one of the Consumer crash then the sender side crash
@@ -145,7 +146,7 @@ Unlike MediatR, we don't have access to the "response" in the middleware codes (
 * Hook the start and the end of the Consumer codes
 * Catching exception in the Consumer codes
 
-In order to capture the "response" we will have to rely on the "Send Context middlewares". But these middlewares are invoked for both requests and responses (all the messages "incoming or ongoing" the mediator). So if you want to log the "requests" and "responses" then you will have to combine these 2 levels of middlewares like this 👯 (the `conversationId` help you to match multiple responses to request)
+In order to capture the "response" we will have to rely on the "Send Context middlewares". But these middlewares are invoked for both requests and responses (all the messages "incoming or ongoing" the mediator). So if you want to log the "requests" and "responses" then you will have to combine these 2 levels of middlewares like this 👯 (the `conversationId` help you to match multiple responses to a request)
 
 ```C#
 public class LogTryCatchConsumeFilter<T> : IFilter<ConsumeContext<T>> where T : class
