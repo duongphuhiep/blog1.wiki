@@ -16,7 +16,7 @@ In this article I will use the following terms:
 
 # MediatR basic usages
 
-* Request-Reply (consumer)
+* Request-Reply
 
 ```C#
 public class MyCommand : IRequest<MyResponse> {..}
@@ -31,7 +31,7 @@ class Consumer: IRequestHandler<MyCommand, MyResponse>
 }
 ```
 
-* Message Broadcast (consumer)
+* Message Broadcast
 
 ```C#
 public class MyNotif : INotification {..}
