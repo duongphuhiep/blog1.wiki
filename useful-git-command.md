@@ -44,7 +44,7 @@ git log --format=format:'%h%x3B%s%x3B%cN%x3B%ai' X..Y
 
 # Merge branch, resolve conflicts
 
-https://codepen.io/duongphuhiep/post/git-merge-conflicts
+https://medium.com/@duongphuhiep/git-merge-conflicts-5f3919dd0fd0
 
 # Course Git
 
