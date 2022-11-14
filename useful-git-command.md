@@ -7,8 +7,8 @@ git branch -f
 # cherry-pick + squash multiple commits
 
 ```
-git cheerry-pick -n A B C
-git cheerry-pick -n A..B   (A is excluded)
+git cherry-pick -n A B C
+git cherry-pick -n A..B   (A is excluded)
 ```
 (the squash is not committed you have to `git commit` yourself)
 
