@@ -1,7 +1,7 @@
 # Move branch around
 
 ```
-git branch -f
+git branch -f <branch> <commit>
 ```
 
 # cherry-pick + squash multiple commits
