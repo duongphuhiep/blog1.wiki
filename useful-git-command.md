@@ -15,7 +15,7 @@ git cherry-pick -n A..B   (A is excluded)
 # Rebase from a commit X to commit Y
 
 ```
-git rebase --onto master [X Y)
+git rebase --onto master X Y     (X is excluded)
 ```
 
 ## True nature of `git rebase --onto` 
