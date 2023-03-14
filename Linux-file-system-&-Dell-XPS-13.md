@@ -3,6 +3,7 @@
 [source](https://www.pathname.com/fhs/)
 
 ![image](https://user-images.githubusercontent.com/1638594/173296856-385c7c7c-b35b-470f-afb7-4a509ddd4135.png)
+![image](https://user-images.githubusercontent.com/1638594/225129885-179c99bc-afea-4b26-898a-c341c0f11b1d.png)
 
 ## So Where to install the binary of an app?
 
