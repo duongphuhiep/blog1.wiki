@@ -1,6 +1,23 @@
 
 https://cssbattle.dev/
 
+# flex
+
+https://www.youtube.com/watch?v=fuiEYR6Hoe0
+```css
+.columns {
+  flex-wrap: wrap; // allow the 3rd column to go down if there is not enough room for all 3 columns
+}
+
+.columns > * {
+  flex-basis: 200px; //a column want to be 200px
+  flex-grow: 1; //a column is allow to grow and at the same time want to be 200px
+}
+```
+
+![image](https://user-images.githubusercontent.com/1638594/227048135-20661670-a12c-4ac2-b360-df015f69395e.png)
+
+
 # Tailwind CSS
 
 * You can practice on [my Svelte project template](https://github.com/duongphuhiep/Svelte-Typescript-TailwindCss-Vite-template)
