@@ -32,6 +32,9 @@ https://www.youtube.com/watch?v=fuiEYR6Hoe0
 * Look at https://icon-sets.iconify.design/
 * just find the SVG version of the icon you want and copy paste it directly to your HTML https://www.svgviewer.dev/
 
+## hover animation
+
+<https://ianlunn.github.io/Hover/>
 
 -------
 
