@@ -46,6 +46,50 @@ Raw command (if not use [my alias](https://gist.github.com/duongphuhiep/0801616d
 git log --format=format:'%h%x3B%s%x3B%cN%x3B%ai' X..Y
 ```
 
+# git bash prompt and auto completion
+
+<https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh>
+
+Append this block to `~/.bashrc`
+
+```bash
+#git prompt: https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh
+
+# unstaged (*) and staged (+) changes will be shown next to the branch
+GIT_PS1_SHOWDIRTYSTATE=yes
+# If something is stashed, then a '$' will be shown next to the branch name
+GIT_PS1_SHOWSTASHSTATE=yes
+# If you would like to see the difference between HEAD and its upstream,
+# set GIT_PS1_SHOWUPSTREAM="auto".  A "<" indicates you are behind, ">"
+# indicates you are ahead, "<>" indicates you have diverged and "="
+# indicates that there is no difference. You can further control
+# behaviour by setting GIT_PS1_SHOWUPSTREAM to a space-separated list
+# of values:
+#
+#     verbose       show number of commits ahead/behind (+/-) upstream
+#     name          if verbose, then also show the upstream abbrev name
+#     legacy        don't use the '--count' option available in recent
+#                   versions of git-rev-list
+#     git           always compare HEAD to @{upstream}
+#     svn           always compare HEAD to your SVN upstream
+GIT_PS1_SHOWUPSTREAM="verbose git"
+#The prompt will include "|CONFLICT".
+GIT_PS1_SHOWCONFLICTSTATE="yes"
+#The colors are based on the colored output of "git status -sb".
+GIT_PS1_SHOWCOLORHINTS="yes"
+# If there're untracked files, then a '%' will be shown next to the branch name
+GIT_PS1_SHOWUNTRACKEDFILES="yes"
+#GIT_PS1_HIDE_IF_PWD_IGNORED="yes"
+source ~/.git-prompt.sh
+source ~/.git-completion.bash
+PS1_DEFAULT=$PS1
+if [ "$color_prompt" = yes ]; then
+    PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(__git_ps1 " (%s\[\033[01;33m\])")\[\033[00m\]\$ '
+else
+    PS1='${debian_chroot:+($debian_chroot)}\u:\w$(__git_ps1 " (%s)")\$ '
+fi
+```
+
 # Merge branch, resolve conflicts
 
 https://medium.com/@duongphuhiep/git-merge-conflicts-5f3919dd0fd0
