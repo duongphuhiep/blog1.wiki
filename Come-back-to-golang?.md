@@ -40,7 +40,7 @@ Hopefully Golang will become my first language of choice on the same level as C#
 
 Similarity:
 
-* panic ~~ throw, 
+* panic ~~ throw (raise),
 * recover ~~ catch
 * defer ~~ finally
 
