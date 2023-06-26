@@ -13,6 +13,8 @@ Ironically all of these things are what Go developers are proud about..
  * Missing generics Support => there was no reason for support Generics and we can use the powerful `go generate` instead
  * Error as a normal return value which should always be handle properly
 
+=> Go Generic is here!!!!!! big Thumbs up, the only thing missing is Sugar/short syntax for Error handling
+
 ## 2) GOPATH and GOROOT and dependencies management
 
 Go was really bad at this. Before the arrival of "go mod".
@@ -30,6 +32,27 @@ I could live with (1) or (2) and get used to it. But the point (3) was the real 
 Now in 2022, I just briefly monitor Golang and I think that the moment is arrived to give it another try.
 
 Hopefully Golang will become my first language of choice on the same level as C# & Java 
+
+
+---
+
+## try / catch / finally in GO
+
+Similarity:
+
+* panic ~~ throw, 
+* recover ~~ catch
+* defer ~~ finally
+
+Differences:
+
+no way to have multiple sub "panic/recover/defer" in the same function. the "try" always start the function?
+"panic/recover/defer" impact the execution flow, but is not designed for developers to change or to control the excecution flow as "try/catch/finally"
+
+
+
+
+
 
 
 
