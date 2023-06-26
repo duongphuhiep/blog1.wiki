@@ -36,6 +36,12 @@ Hopefully Golang will become my first language of choice on the same level as C#
 
 ---
 
+## DI in GO
+
+https://uber-go.github.io/fx/get-started/
+
+- Question: objects life cycle (scoped, singleton..)?
+
 ## try / catch / finally in GO
 
 Similarity:
