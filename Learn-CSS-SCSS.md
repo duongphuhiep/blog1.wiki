@@ -50,3 +50,9 @@ vue serve
 
 https://www.youtube.com/watch?v=qm0IfG1GyZU
 
+## center the content horizontally & vertically
+
+```css
+display: grid;
+place-items: center;
+```
