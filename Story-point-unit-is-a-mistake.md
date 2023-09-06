@@ -14,7 +14,7 @@ However, there are two significant issues with this approach:
 
 **2) Story point unit is not make sense**: Story points combine "effort" and "complexity" under the assumption that they are proportional, which isn't always the case. For instance, writing "Hello World" 1000 times on paper is low in complexity but high in effort. Moreover, individual proficiency greatly influences both effort and complexity. The same task might be simple and take little effort for an expert but complex and take a lot of effort for an amateur.
 
-The "Story point" unit does not make any sense and doesn't help for management at all => So what is a better alternative.
+So what is a better alternative.
 
 # My recommendation
 
