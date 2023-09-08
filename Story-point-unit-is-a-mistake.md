@@ -12,9 +12,9 @@ However, there are two significant issues with this approach:
 
 **1) Story point has no meaning for Manager**: Managers typically prioritize knowing how much TIME a task will take rather than considering effort or complexity. A simple 1-story-point task may take 3 days because it involves waiting for processes, while a complex 3-story-point task might be completed in 2 hours by an expert.
 
-**2) Story point unit is not make sense**: Story points combine "effort" and "complexity" under the assumption that they are proportional, which isn't always the case. For instance, writing "Hello World" 1000 times on paper is low in complexity but high in effort. Moreover, individual proficiency greatly influences both effort and complexity. The same task might be simple and take little effort for an expert but complex and take a lot of effort for an amateur.
+**2) Story point unit is inconsistent**: Story points combine "effort" and "complexity" under the assumption that they are proportional, which isn't always the case. Given the task: *writing "Hello World" 1000 times on paper* is low in complexity but high in effort. Moreover, individual proficiency greatly influences both effort and complexity. The same task might be simple and effortless for an expert but complex and take a lot of effort for an amateur.
 
-So what is a better alternative.
+So what is a better alternative?
 
 # My recommendation
 
