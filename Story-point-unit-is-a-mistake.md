@@ -4,7 +4,7 @@ Looking for the meaning of stroy point on the internet:
  - "estimate the effort needed to complete items in the product backlog"
  - "Teams assign story points relative to work complexity, the amount of work, and risk or uncertainty. Story points are not based on time but rather on the difficulty level of the story..."
 
-While it seem very clear at first, but think about it: In essence, "story points" provide a rough estimate of a task's size, encompassing:
+While it seems very clear at first, but think about it: In essence, "story points" provide a rough estimate of a task's size, encompassing:
  - effort (or amount of work)
  - complexity
 
