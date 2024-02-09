@@ -18,7 +18,7 @@ So what is a better alternative?
 
 # My recommendation
 
-Given the management's primary focus on time, we propose a more straightforward approach: estimating TIME directly instead of using abstract story points. If a team estimates a task will take 1 day, then let's label it as "1 day." In cases with uncertainty, where a task might take anywhere from 1 to 5 days, we opt for a 5-day estimate when uncertainty is high.
+Given the management's primary focus on time, I recommend a more straightforward approach: estimating TIME directly instead of using abstract story points. If a team estimates a task will take 1 day, then let's label it as "1 day." In cases with uncertainty, where a task might take anywhere from 1 to 5 days, we opt for a 5-day estimate when uncertainty is high.
 
 This time estimate reflects the most likely duration for the task when handled by the designated person or team, assuming full concentration. Crucially, this estimate should be provided by the individuals responsible for executing the task.
 
