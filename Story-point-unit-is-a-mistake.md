@@ -1,4 +1,4 @@
-Looking for the meaning of stroy point on the internet:
+Looking for the meaning of story point on the internet:
 
  - "estimate the relative size and complexity of user stories or tasks within a project."
  - "estimate the effort needed to complete items in the product backlog"
@@ -12,7 +12,7 @@ However, there are two significant issues with this approach:
 
 **1) Story point has no meaning for Manager**: Managers typically prioritize knowing how much TIME (or budget) a task will take rather than considering effort or complexity. A simple 1-story-point task may take 3 days because it involves waiting for processes, while a complex 3-story-point task might be completed in 2 hours by an expert.
 
-**2) Story point unit is inconsistent**: Story points combine "effort" and "complexity" under the assumption that they are proportional, which isn't always the case. Given the task: *writing "Hello World" 1000 times on paper* is low in complexity but high in effort. Moreover, individual proficiency greatly influences both effort and complexity. The same task might be simple and effortless for an expert but complex and take a lot of effort for an amateur.
+**2) Story point unit is inconsistent**: Story point combines "effort" and "complexity" under the assumption that they are proportional, which isn't always the case. Given the task: *writing "Hello World" 1000 times on paper* is low in complexity but high in effort. Moreover, individual proficiency greatly influences both effort and complexity. The same task might be simple and effortless for an expert but complex and take a lot of effort for an amateur.
 
 So what is a better alternative?
 
