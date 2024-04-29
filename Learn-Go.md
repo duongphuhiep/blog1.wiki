@@ -14,3 +14,48 @@ https://uber-go.github.io/fx/get-started/
 * nil channel will never be selected (`select case` statement)
 * a closed channel, will be selected immediately, and get nil value of the channel type.
 Thus may cause the other channels in the select never get selected.
+
+## Guarantee that a struct implements interfaces as in C#
+
+```go
+type SomeInterface interface {  
+    Method()  
+}
+type Implementation struct{}
+
+func (*Implementation) Method() { fmt.Println("Hello, World!") }
+
+var _ SomeInterface = (*Implementation)(nil) // won't compile if missing implementation
+```
+
+## Test cases
+
+```go
+package main
+import "testing"
+
+func TestToSnakeCase(t *testing.T) {  
+    type testCase struct {  
+        description string  
+        input       string  
+        expected    string  
+    }
+
+    testCases := []testCase{  
+        {  
+            description: "empty string",  
+            input:       "",  
+            expected:    "",  
+        }
+    }
+
+    for _, tc := range testCases {  
+        t.Run(tc.description, func(t *testing.T) {  
+            actual := ToSnakeCase(tc.input)  
+            if actual != tc.expected {  
+                t.Errorf("expected %s, got %s", tc.expected, actual)  
+            }  
+        })  
+    }  
+}
+```
