@@ -43,18 +43,21 @@
 | Undo | u | 3u: undo 3 times | 
 | Redo | Ctrl+R |
 
-## Replacement
+## Insert Replacement mode
 
 |Message | Key | Other
 |-|-|-|
+| a | add text (after cursor) |
+| i | insert text (before cursor) |
+| substitute line | S |
 | change in word | ciw |
 | change to the next '{' | ct{ | 
-| substitute line | S |
+| change to end | c$ |
 
 |Message | Key | Other
 |-|-|-|
 | delete current line | dd |
 | yank current line | yy |
 | ident line | << >> == |
-| a | add text (after cursor) |
-| i | insert text (before cursor) |
+
+https://vim.rtorr.com/
