@@ -15,10 +15,11 @@ https://uber-go.github.io/fx/get-started/
 * a closed channel, will be selected immediately, and get nil value of the channel type.
 Thus may cause the other channels in the select never get selected.
 
-## Guarantee that a struct implements interfaces as in C#
+## Use structured concurency instead of spawing go routines
 
-## Structured concurency
-<https://github.com/sourcegraph/conc?tab=readme-ov-file>
+<https://github.com/sourcegraph/conc>
+
+## Guarantee that a struct implements interfaces as in C#
 
 ```go
 type SomeInterface interface {  
