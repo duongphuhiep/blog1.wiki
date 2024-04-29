@@ -15,6 +15,7 @@
 | Move forward to before/after char 'x'| tx fx |
 | Move backward to after/before char 'x'| Tx Fx |
 | Home, End | ^$ |
+| Jump list | Ctrl+I, Ctrl+O
 
 ## Search
 
@@ -24,6 +25,7 @@
 | Search Backward | ?text | 
 | Next | n | 
 | Previous | N |
+| Replace all old with new throughout file | :%s/old/new/g |
 
 ## Copy Paste Cut
 
