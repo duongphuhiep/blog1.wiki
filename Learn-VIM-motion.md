@@ -11,6 +11,9 @@
 | 1/2 Page down/up | ^d ^u   |
 | Bookmark 'a' and jump to 'a' | ma 'a |
 | Bookmark 'b' and jump to 'b' | ma 'b |
+| Move forward to before/after char 'x'| tx fx |
+| Move backward to after/before char 'x'| Tx Fx |
+| Home, End | ^$ |
 
 ## Search
 
@@ -27,11 +30,11 @@
 |-|-|-|
 | Select Text | v | (V: select line) | 
 | Yank to default buffer " | y | 
-| Yank to default buffer "a" | "ay |
+| Yank to buffer "a" | "ay |
 | Paste from default buffer " | p | 
 | Paste from buffer "a"| "ap | 
 | Cut to default buffer " | d |
-| Cut to buffer "a" | "a"d |
+| Cut to buffer "a" | "ad |
 
 ## Undo
 
