@@ -17,6 +17,9 @@ Thus may cause the other channels in the select never get selected.
 
 ## Guarantee that a struct implements interfaces as in C#
 
+## Structured concurency
+<https://github.com/sourcegraph/conc?tab=readme-ov-file>
+
 ```go
 type SomeInterface interface {  
     Method()  
