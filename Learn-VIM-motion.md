@@ -9,6 +9,7 @@
 | Word forward/backward | w b W B |
 | Page forward/backward | ^F ^B   |
 | 1/2 Page down/up | ^d ^u   |
+| Next / Previous Block | ( ) { } |
 | Bookmark 'a' and jump to 'a' | ma 'a |
 | Bookmark 'b' and jump to 'b' | ma 'b |
 | Move forward to before/after char 'x'| tx fx |
