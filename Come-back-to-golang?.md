@@ -31,7 +31,7 @@ Evens if I found something it were usually in alpha state and a Go SDK were usua
 I could live with (1) or (2) and get used to it. But the point (3) was the real blocker. So I decided to stop with GO.
 Now in 2022, I just briefly monitor Golang and I think that the moment is arrived to give it another try.
 
-Hopefully Golang will become my first language of choice on the same level as C# & Java 
+Hopefully Golang will become my first language of choice on the same level as C#
 
 
 ---
