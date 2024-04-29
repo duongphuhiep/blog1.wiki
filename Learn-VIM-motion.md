@@ -6,14 +6,18 @@
 | Goto End of File      | G       | 
 | Goto Line             | nG      | 
 | Show Line Number      | :set nu |
-| Word forward/backward | b w     |
+| Word forward/backward | w b W B |
+| Page forward/backward | ^F ^B   |
+| 1/2 Page down/up | ^d ^u   |
+| Bookmark 'a' and jump to 'a' | ma 'a |
+| Bookmark 'b' and jump to 'b' | ma 'b |
 
 ## Search
 
 |Message | Key
 |-|-|
-| Search Forward | **/**text | 
-| Search Backward | **?**text | 
+| Search Forward | /text | 
+| Search Backward | ?text | 
 | Next | n | 
 | Previous | N |
 
@@ -22,9 +26,12 @@
 |Message | Key | Other
 |-|-|-|
 | Select Text | v | (V: select line) | 
-| Copy (yank to buffer) | y | 
-| Paste | p | 
-| Cut | d |
+| Yank to default buffer " | y | 
+| Yank to default buffer "a" | "ay |
+| Paste from default buffer " | p | 
+| Paste from buffer "a"| "ap | 
+| Cut to default buffer " | d |
+| Cut to buffer "a" | "a"d |
 
 ## Undo
 
@@ -32,3 +39,19 @@
 |-|-|-|
 | Undo | u | 3u: undo 3 times | 
 | Redo | Ctrl+R |
+
+## Replacement
+
+|Message | Key | Other
+|-|-|-|
+| change in word | ciw |
+| change to the next '{' | ct{ | 
+| substitute line | S |
+
+|Message | Key | Other
+|-|-|-|
+| delete current line | dd |
+| yank current line | yy |
+| ident line | << >> == |
+| a | add text (after cursor) |
+| i | insert text (before cursor) |
