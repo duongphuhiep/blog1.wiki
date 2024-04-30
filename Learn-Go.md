@@ -15,7 +15,7 @@ https://uber-go.github.io/fx/get-started/
 * a closed channel, will be selected immediately, and get nil value of the channel type.
 Thus may cause the other channels in the select never get selected.
 
-## Use structured concurency instead of spawing go routines
+## Use structured concurency
 
 <https://github.com/sourcegraph/conc>
 
