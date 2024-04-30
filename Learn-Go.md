@@ -63,3 +63,7 @@ func TestToSnakeCase(t *testing.T) {
     }  
 }
 ```
+
+## Projects layout
+
+<https://github.com/golang-standards/project-layout/>
