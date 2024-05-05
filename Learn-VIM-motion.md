@@ -1,19 +1,17 @@
 ## Move around
 
-| Message               | Key     |
-|-----------------------|---------|
+| Message               | Key     | More|
+|-----------------------|---------|----|
 | Goto first line       | gg      |
 | Goto End of File      | G       | 
 | Goto Line             | nG      | 
 | Show Line Number      | :set nu |
 | Word forward/backward | w b W B |
+| Find char, Until char (forward, backward) | `f{char}` `t{char}` `F{char}` `T{char}` | `;` `,` Jump to next and previous |
 | Page forward/backward | ^F ^B   |
 | 1/2 Page down/up | ^d ^u   |
 | Next / Previous Block | ( ) { } |
-| Bookmark 'a' and jump to 'a' | ma 'a |
-| Bookmark 'b' and jump to 'b' | ma 'b |
-| Move forward to before/after char 'x'| tx fx |
-| Move backward to after/before char 'x'| Tx Fx |
+| Bookmark 'a' and jump to 'a' | `ma` `'a` |
 | Home, End | ^$ |
 | Jump list | Ctrl+I, Ctrl+O
 
