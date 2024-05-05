@@ -11,7 +11,7 @@
 | Find char, Until char (forward, backward) | `f{char}` `t{char}` `F{char}` `T{char}` | `;` `,` Jump to next and previous |
 | Page forward/backward | ^F ^B   |
 | 1/2 Page down/up | ^d ^u   |
-| Next / Previous Block | ( ) { } |
+| Next / Previous Block | prargraph: `{` `}` | phrase: `(` `)` |
 | Bookmark 'a' and jump to 'a' | `ma` `'a` |
 | Jump list | Ctrl+I, Ctrl+O
 
