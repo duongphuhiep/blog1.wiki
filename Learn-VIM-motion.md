@@ -6,13 +6,13 @@
 | Goto End of File      | G       | 
 | Goto Line             | nG      | 
 | Show Line Number      | :set nu |
+| Home, End | `_` `g_` | with whitespace: `0` `$` |
 | Word forward/backward | w b W B |
 | Find char, Until char (forward, backward) | `f{char}` `t{char}` `F{char}` `T{char}` | `;` `,` Jump to next and previous |
 | Page forward/backward | ^F ^B   |
 | 1/2 Page down/up | ^d ^u   |
 | Next / Previous Block | ( ) { } |
 | Bookmark 'a' and jump to 'a' | `ma` `'a` |
-| Home, End | ^$ |
 | Jump list | Ctrl+I, Ctrl+O
 
 ## Search
