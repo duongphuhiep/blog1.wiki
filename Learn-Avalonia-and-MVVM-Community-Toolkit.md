@@ -97,3 +97,9 @@ MessageA message1 = new();
 _ = messenger.Send(message1/*, token*/);
 CollectionAssert.AreEqual(messages, new[] { message1 });
 ```
+
+## ContentPresenter == slot
+
+## ViewModel first
+
+
