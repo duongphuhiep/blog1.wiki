@@ -12,3 +12,18 @@ I used the following nuget for nearly all of my XUnit test projects
 <PackageReference Include="Bogus" Version="35.6.0" />
 ```
 
+## Need more advance logging capability in XUnit test?
+
+```
+<PackageReference Include="Seq.Extensions.Logging" Version="8.0.0" />
+```
+<https://github.com/duongphuhiep/ToolsPack.NetCore/blob/master/tests/LogFixtureMartinCostello/TestOutputHelperExtension.cs>
+
+### Need MockLogger?
+
+Use FakeLogger in the [Microsoft.Extensions.Diagnostics.Testing](https://www.nuget.org/packages/Microsoft.Extensions.Diagnostics.Testing) nuget package. Checkout [the FakeLogger example](https://github.com/duongphuhiep/ToolsPack.NetCore/blob/master/tests/ToolsPack.Logging.Tests/fakeLoggerTests/FakeLoggerTests.cs).
+
+OR
+
+<https://github.com/duongphuhiep/ToolsPack.NetCore/blob/master/src/ToolsPack.Logging/README.md#mocklogger>
+
