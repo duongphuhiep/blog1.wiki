@@ -101,5 +101,7 @@ CollectionAssert.AreEqual(messages, new[] { message1 });
 ## ContentPresenter == slot
 
 ## ViewModel first
+<https://github.com/AvaloniaUI/Avalonia.Samples/issues/43#issuecomment-2322595654>
 
-
+## Awesome avalonia
+<https://github.com/AvaloniaCommunity/awesome-avalonia>
