@@ -67,3 +67,8 @@ func TestToSnakeCase(t *testing.T) {
 ## Projects layout
 
 <https://github.com/golang-standards/project-layout/>
+
+## Redacting sensitive log data
+
+<https://betterstack.com/community/guides/logging/logging-in-go/#hiding-sensitive-fields-with-the-logvaluer-interface>
+
