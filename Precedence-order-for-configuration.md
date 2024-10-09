@@ -1,5 +1,3 @@
-# Precedence order for configuration
-
 When developing a new microservice with configuration coming from multiple sources like databases, vault services, files, and environment variables, it's crucial to establish (and documenting) a clear precedence rules for configuration values. Here's a recommended precedence order from most specific to least specific:
 
 * (1) **Command-line arguments**: the highest precedent order, override every others.
