@@ -2,7 +2,21 @@
 
 https://uber-go.github.io/fx/get-started/
 
-- Question: objects life cycle (scoped, singleton..)?
++ non-instrusive drop-in (can plug in and out of existing codes with zero or minimal refactor / changes)
++ most popular
++ support multi-implementation, decorator
+- register singleton only
+
+https://github.com/golobby/container/
+
+- do not support multi-implementation
+- nobody answer question on github repo
+
+https://github.com/samber/do
+
++ benefit from Go generics
+- instrusive integration (require adding specialized constructor which take "do.injector" as input)
+- development not very active
 
 ## Go channel
 
