@@ -5,7 +5,7 @@ https://uber-go.github.io/fx/get-started/
 * (+) non-instrusive drop-in: use or remove the library on exising codes codes requires zero or minimal refactor / changes
 * (+) very popular
 * (+) support multi-implementation, decorator, module..
-* (-) register singleton only
+* (-) singleton only, transient injection not possible
 
 https://github.com/golobby/container/
 
@@ -18,9 +18,12 @@ https://github.com/golobby/container/
 https://github.com/samber/do
 
 * (+) benefit from Go generics
-* (-) instrusive integration / tightly coupled library: use or remove the library on exising codes requires refactor/changes
-  * require adding specialized constructor which take "do.injector" as input
-* (-) development not very active
+* (+) non instrusive integration is possible (the provider will be quite verbose in this case)
+  * otherwise: instrusive integration / tightly coupled library: adding specialized constructor which take "do.injector" as input
+  * automatic wiring requires adding tag `do:""` to the struct
+* (+) support transient
+* (-) multi-implementation injection is not possible (a random matching will be choosen)
+* (-) development seem not very active
 
 ## Go channel
 
