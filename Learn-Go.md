@@ -23,6 +23,7 @@ https://github.com/samber/do
   * automatic wiring requires adding tag `do:""` to the struct
 * (+) support transient
 * (-) multi-implementation injection is not possible (a random matching will be choosen)
+  * (+) [this feature is on the way to V2](https://github.com/samber/do/pull/45)
 * (-) development seem not very active
 
 ## Go channel
