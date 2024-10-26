@@ -71,6 +71,19 @@ https://github.com/samber/do
 * (-) multi-implementation injection is not possible (a random matching will be choosen)
   * (+) [this feature is on the way to V2](https://github.com/samber/do/pull/45)
 * (-) development seem not very active
+* (+) shutdowner, healthcheck
+
+https://github.com/firasdarwish/ore
+
+* (+) benefit from Go generics
+* (+) non instrusive integration is possible 
+  * Registering codes are very verbose and explicit, not much different from samber/do
+  * (-) no automatic wiring => (+) no reflection
+* (+) support transient & Scoped via context => a very natural choice for Go
+* (+) multiple implementation injection is possible
+* (+) very light-weight, more performance, use less memory than samber/do
+* (-) no handy shutdowner, healthchecker as samber/do
+* (-) too young, not popular
 
 => my choice: samber/do, because I will need "transient" object injection which uber/fx doesn't have. Golobby and other library are not as popular to bet on.
 
