@@ -72,7 +72,7 @@ https://github.com/samber/do
   * (+) [this feature is on the way to V2](https://github.com/samber/do/pull/45)
 * (-) development seem not very active
 
-=> my choice: samber/do
+=> my choice: samber/do, because I will need "transient" object injection which uber/fx doesn't have. Golobby and other library are not as popular to bet on.
 
 ## Go channel
 
