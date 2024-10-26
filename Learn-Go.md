@@ -44,8 +44,7 @@ Manually write and maintain codes like this `a := NewA(NewB(NewD(NewF(), NewH())
 
 Lastly, spending some more nano-second on Reflection is the least things I wil have to worry about.
 
-With this use case in mind, I tried some popular DI frameworks and select the right one for me.
-
+With this use case in mind, I tried some popular DI frameworks to select the right one for me.
 
 https://uber-go.github.io/fx/get-started/
 
