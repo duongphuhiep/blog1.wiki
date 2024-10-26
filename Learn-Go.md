@@ -1,6 +1,6 @@
 ## DI in GO
 
-While Dependency Injection and IoC is first-class paradigm in GO, many "Gophers" dislike DI framework and DI container. Their arguments are usually:
+While Dependency Injection and IoC is first-class paradigm in GO, many "Gophers" paradoxically dislike DI frameworks and DI containers. Their arguments are usually:
 * you don't need a DI framework because Go itself provided enough support to practice DI.
 * these frameworks are too "magical", go against Go idiomatique.
 * reflection are bad, hurts perf.
