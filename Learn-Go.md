@@ -1,5 +1,52 @@
 ## DI in GO
 
+While Dependency Injection and IoC is first-class paradigm in GO, many "Gophers" dislike DI framework and DI container. Their arguments are usually:
+* you don't need a DI framework because Go itself provided enough support to practice DI.
+* these frameworks are too "magical", go against Go idiomatique.
+* reflection are bad, hurts perf.
+
+In my case, I have to work with complex application with a complex dependencies such as:
+
+```mermaid
+flowchart TD
+A["A<br><sup>(transient)</sup>"]
+B["B<br><sup>(transient)</sup>"]
+D["D<br><sup>(transient)<br>(shutdowner)</sup>"]
+E["E<br><sup>(shutdowner)</sup>"]
+F["F<br><sup>(transient)</sup>"]
+G(["G<br><sup>(interface)</sup>"])
+Ga("Ga<br><sup>(shutdowner)</sup>")
+DGa("DGa<br><sup>(decorator)</sup>")
+H["H<br><sup>(shutdowner)</sup>"]
+
+A-->B
+A-->C
+B-->D
+B-->E
+D-->F
+D-->H
+E-->DGa
+E-->Gb
+E-->Gc
+DGa-->|decorate| Ga
+Ga -.implement..-> G
+Gb -.implement..-> G
+Gc -.implement..-> G
+DGa -.implement..-> G
+```
+
+Manually write and maintain codes like this `a := NewA(NewB(NewD(NewF(), NewH()), NewE([]G{NewDGa(NewGa()), NewGb(), NewGc()})), NewC())` to wire things together is a "No, thanks.." for me.
+
+=> I need helps from a DI framework:
+ 
+* to wire thing together and to provide the right `A`, `B`, `C`.. object for me whenever I need them (magically or not I don't care). 
+* to minimize the wiring work when `A` or `D` get more dependency in the future...
+
+Lastly, spending some more nano-second on Reflection is the least things I wil have to worry about.
+
+With this use case in mind, I tried some popular DI frameworks and select the right one for me.
+
+
 https://uber-go.github.io/fx/get-started/
 
 * (+) non-instrusive drop-in: use or remove the library on exising codes codes requires zero or minimal refactor / changes
@@ -20,11 +67,13 @@ https://github.com/samber/do
 * (+) benefit from Go generics
 * (+) non instrusive integration is possible (the provider will be quite verbose in this case)
   * otherwise: instrusive integration / tightly coupled library: adding specialized constructor which take "do.injector" as input
-  * automatic wiring requires adding tag `do:""` to the struct
+  * automatic wiring requires adding tag `do:""` to the struct (a little slower because of reflection)
 * (+) support transient
 * (-) multi-implementation injection is not possible (a random matching will be choosen)
   * (+) [this feature is on the way to V2](https://github.com/samber/do/pull/45)
 * (-) development seem not very active
+
+=> my choice: samber/do
 
 ## Go channel
 
