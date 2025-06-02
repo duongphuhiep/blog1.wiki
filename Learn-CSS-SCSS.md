@@ -22,7 +22,8 @@ https://www.youtube.com/watch?v=fuiEYR6Hoe0
 
 * You can practice on [my Svelte project template](https://github.com/duongphuhiep/Svelte-Typescript-TailwindCss-Vite-template)
 * Use the [responsively.app](https://responsively.app/) for preview
-
+* unocss is more powerful + faster
+* if tailwind or unocss are ugly "atoms" then <https://daisyui.com/> is the "molecule" => MUST use
 
 ## must absolutely practice
 * flex / grid (done)
