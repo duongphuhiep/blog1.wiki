@@ -7,7 +7,8 @@ Many veterant developers (including myself) often confuse, mix / merge together 
 * **Traditional approach**: In traditional programming, the client code is responsible for creating and managing the objects it needs. This means the client code has direct control over the object's lifecycle.
 * **IoC approach**: With IoC, this control is "inverted" or more accurately is "delegated". Instead of the client code being in charge, a framework or container takes over the responsibility. The client code simply requests the objects it needs, and the container provides them.
 
-A more accurate term for this programming principle should be **"Delegation of Control"** because no control is "inverted". But for historic reason everybody calls this programming principle as "Inversion of Control".
+While technically the flow of control is inverted: the caller becomes the callee (don't call us, we will call you), 
+it is helpful to think of it as Delegating the responsibility of managing dependencies to an external component or Framework.
 
 ## Dependency Injection (DI) is only a specific implementation of the IoC principle
 
